@@ -1,0 +1,10 @@
+@"
+.venv/
+__pycache__/
+*.pyc
+catboost_info/
+data/videos/
+data/captions.parquet
+data/metadata.jsonl
+yolo11n.pt
+"@ | Set-Content -Encoding UTF8 .gitignore

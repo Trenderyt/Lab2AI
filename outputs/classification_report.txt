@@ -1,0 +1,10 @@
+              precision    recall  f1-score   support
+
+      Crafts     0.7250    0.7632    0.7436        38
+      Drinks     0.5714    0.6486    0.6076        37
+   Gardening     0.7188    0.6053    0.6571        38
+     Recipes     0.6111    0.5946    0.6027        37
+
+    accuracy                         0.6533       150
+   macro avg     0.6566    0.6529    0.6528       150
+weighted avg     0.6574    0.6533    0.6534       150
