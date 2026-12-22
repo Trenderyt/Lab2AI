@@ -25,6 +25,37 @@
 
 Загрузка MP4-файлов в каталог `data/videos/` выполняется многопоточно (`howto100m_windows.py`, 8 потоков через `curl.exe`) с докачкой при обрывах и проверкой контрольного размера каждого файла в байтах.
 
+## Запуск
+
+Все команды ниже выполняются в **Windows PowerShell** в строгом хронологическом порядке:
+
+1. Клонировать репозиторий и создать виртуальное окружение:
+
+   ```powershell
+   git clone <URL-репозитория> Lab2AI
+   cd Lab2AI
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+2. Скачать исходные файлы метаданных (metadata.jsonl и captions.parquet) из зеркала TornadoLabs/howto100m на Hugging Face в каталог data/:
+mkdir data -Force
+curl.exe -L -C - "[https://huggingface.co/datasets/TornadoLabs/howto100m/resolve/main/metadata.jsonl](https://huggingface.co/datasets/TornadoLabs/howto100m/resolve/main/metadata.jsonl)" -o data\metadata.jsonl
+curl.exe -L -C - "[https://huggingface.co/datasets/TornadoLabs/howto100m/resolve/main/captions.parquet](https://huggingface.co/datasets/TornadoLabs/howto100m/resolve/main/captions.parquet)" -o data\captions.parquet
+
+3. Сформировать сбалансированную выборку из 1000 видеороликов (data/selected.jsonl):
+python select_mix.py
+
+4. Загрузить 1000 видеофайлов в data/videos/ с проверкой размера:
+python howto100m_windows.py download --workers 8
+
+5. Извлечь кадры и посчитать признаки детектором YOLO11n (data/yolo_features.parquet):
+python extract_features.py
+
+6. Обучить модель CatBoost и сохранить метрики, отчёты и графики в outputs/:
+python train_catboost.py
+
+
 ## Извлечение признаков и обучение
 
 ### 1. Объектные признаки (`extract_features.py`)
